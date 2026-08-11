@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef5ff;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            font-size: 14px;
+        }
+
+        .box {
+            background: white;
+            width: 92%;
+            max-width: 450px;
+            margin: 25px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #cccccc;
+        }
+
+        h2 {
+            color: #2563eb;
+            font-size: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .checks {
+            margin-top: 15px;
+            background: #f5f8ff;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .check {
+            margin: 12px 0;
+        }
+
+        .check input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #result {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 7px;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background: #d9f7df;
+            color: #176b2c;
+        }
+
+        .failed {
+            background: #ffe0e0;
+            color: #a00000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🎓 Course Registration</h1>
+        <p>University Student Portal</p>
+    </div>
+
+    <div class="box">
+
+        <h2>Register for a Course</h2>
+
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Student ID</label>
+        <input type="text" id="id" placeholder="Enter student ID">
+
+        <label>Select Course</label>
+        <select id="course">
+            <option value="">Select a course</option>
+            <option>Database Management</option>
+            <option>Artificial Intelligence</option>
+            <option>Computer Networks</option>
+            <option>Web Development</option>
+        </select>
+
+        <div class="checks">
+
+            <div class="check">
+                <input type="checkbox" id="fees">
+                Fees paid
+            </div>
+
+            <div class="check">
+                <input type="checkbox" id="pre">
+                Prerequisite completed
+            </div>
+
+            <div class="check">
+                <input type="checkbox" id="seat">
+                Seat available
+            </div>
+
+            <div class="check">
+                <input type="checkbox" id="time">
+                No timetable clash
+            </div>
+
+        </div>
+
+        <button onclick="registerCourse()">
+            Register Course
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        function registerCourse() {
+
+            let name = document.getElementById("name").value;
+            let id = document.getElementById("id").value;
+            let course = document.getElementById("course").value;
+
+            let fees = document.getElementById("fees").checked;
+            let pre = document.getElementById("pre").checked;
+            let seat = document.getElementById("seat").checked;
+            let time = document.getElementById("time").checked;
+
+            let result = document.getElementById("result");
+
+            if (name == "" || id == "" || course == "") {
+
+                result.style.display = "block";
+                result.className = "failed";
+                result.innerHTML = "Please fill all details.";
+
+                return;
+            }
+
+            if (fees && pre && seat && time) {
+
+                result.style.display = "block";
+                result.className = "success";
+
+                result.innerHTML =
+                    "✅ Registration Successful!<br><br>" +
+                    "Student: " + name + "<br>" +
+                    "Course: " + course;
+
+            } else {
+
+                result.style.display = "block";
+                result.className = "failed";
+
+                result.innerHTML =
+                    "❌ Registration Failed.<br>" +
+                    "Please check the requirements.";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
